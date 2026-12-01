@@ -1,0 +1,55 @@
+name: Materializar arquivos do projeto
+on:
+  push:
+    branches: [main]
+permissions:
+  contents: write
+jobs:
+  extrair:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Obter repositório
+        uses: actions/checkout@v4
+        with:
+          ref: main
+      - name: Extrair arquivos para a raiz
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          import shutil, sys, zipfile
+          pacote = Path("projeto-temporario.zip")
+          if not pacote.exists():
+              print("Nenhum pacote pendente; nada a fazer.")
+              sys.exit(0)
+          with zipfile.ZipFile(pacote) as z:
+              for item in z.infolist():
+                  destino = (Path.cwd() / item.filename).resolve()
+                  if not destino.is_relative_to(Path.cwd()):
+                      raise RuntimeError("Caminho inseguro no pacote")
+              z.extractall(".")
+          pasta = Path("gestao-financeira-dashboard")
+          if not pasta.is_dir():
+              raise RuntimeError("Pasta esperada não encontrada")
+          for origem in pasta.iterdir():
+              destino = Path(origem.name)
+              if destino.exists():
+                  if destino.is_dir():
+                      shutil.rmtree(destino)
+                  else:
+                      destino.unlink()
+              shutil.move(str(origem), str(destino))
+          pasta.rmdir()
+          pacote.unlink()
+          print("Arquivos extraídos e pacote temporário removido.")
+          PY
+      - name: Publicar arquivos extraídos
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Sem alterações para publicar."
+            exit 0
+          fi
+          git commit -m "Adiciona projeto de gestão financeira"
+          git push origin main
