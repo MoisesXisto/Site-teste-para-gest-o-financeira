@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 170" role="img" aria-labelledby="title desc">
+  <title id="title">Construtora Exemplo</title><desc id="desc">Construtora e incorporadora</desc>
+  <g fill="none" stroke-linecap="square" stroke-linejoin="miter" stroke-width="13">
+    <path d="M18 145V55L78 18l60 37v90H18Z" stroke="#FFFFFF"/>
+    <path d="M48 145V83h60v62" stroke="#FFFFFF"/>
+    <path d="M78 18v37M138 55 205 95" stroke="#CFFF00"/>
+    <path d="M160 95h45M160 118h45M160 141h45" stroke="#CFFF00"/>
+  </g>
+  <text x="238" y="83" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="53" font-weight="700" letter-spacing="-.8">CONSTRUTORA</text>
+  <text x="238" y="139" fill="#CFFF00" stroke="#FFFFFF" stroke-width=".6" paint-order="stroke" font-family="Arial,Helvetica,sans-serif" font-size="53" font-weight="700" letter-spacing="-.8">EXEMPLO</text>
+  <text x="520" y="162" fill="#FFFFFF" font-family="Arial,Helvetica,sans-serif" font-size="10" letter-spacing="1.8">CONSTRUTORA E INCORPORADORA</text>
+</svg>

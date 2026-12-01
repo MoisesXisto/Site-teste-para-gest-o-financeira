@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Entrar · Painel financeiro</title>
+  <link rel="icon" href="data:,">
+  <script src="tema.js"></script>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body class="pagina-login">
+  <img class="login-marca" src="marca/assinatura-negativa.svg" width="520" height="212" alt="Construtora Exemplo, construtora e incorporadora">
+  <form class="login" method="post" action="/login">
+    <h1>Painel financeiro</h1>
+    <p class="login-erro" id="erro" hidden></p>
+    <label>Usuário
+      <input name="usuario" autocomplete="username" autocapitalize="none" required autofocus>
+    </label>
+    <label>Senha
+      <input name="senha" type="password" autocomplete="current-password" required>
+    </label>
+    <button type="submit">Entrar</button>
+  </form>
+  <script src="login.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 160" role="img" aria-label="Símbolo da Construtora Exemplo">
+ <rect x="5" y="5" width="150" height="150" rx="22" fill="#292D2E"/>
+ <g fill="none" stroke-linecap="square" stroke-linejoin="miter" stroke-width="11">
+  <path d="M28 132V54L75 24l47 30v78H28Z" stroke="#FFFFFF"/>
+  <path d="M52 132V78h46v54" stroke="#FFFFFF"/>
+  <path d="M75 24v30M122 54l22 14M117 91h27M117 111h27M117 131h27" stroke="#CFFF00"/>
+ </g>
+</svg>

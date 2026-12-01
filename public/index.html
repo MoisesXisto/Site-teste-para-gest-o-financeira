@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Painel financeiro · Construtora Exemplo</title>
+  <!-- Sem ícone próprio por enquanto: o "data:," evita que o navegador peça um favicon.ico que não existe. -->
+  <link rel="icon" href="data:,">
+  <script src="tema.js"></script>
+  <link rel="stylesheet" href="estilo.css">
+</head>
+<body>
+  <aside class="lateral" id="lateral" aria-label="Menu">
+    <div class="marca">
+      <img src="marca/assinatura-negativa.svg" width="520" height="212" alt="Construtora Exemplo, construtora e incorporadora">
+      <p class="marca-produto">Painel financeiro</p>
+      <button class="botao-icone fechar-menu" id="btnFecharMenu" title="Esconder o menu">
+        <svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      </button>
+    </div>
+    <nav id="menu">
+      <button data-pagina="portfolio" class="ativo">
+        <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="17" rx="2"/><path d="M9 3h6v3H9zM8 11h8M8 15h5"/></svg>Portfólio de obras
+      </button>
+      <button data-pagina="geral">
+        <svg viewBox="0 0 24 24"><path d="M4 19V10M10 19V5M16 19v-6M22 19H2"/></svg>Visão geral
+      </button>
+      <button data-pagina="movimento">
+        <svg viewBox="0 0 24 24"><path d="M7 7h13l-4-4M17 17H4l4 4"/></svg>Entradas e saídas
+      </button>
+      <button data-pagina="custos">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 3v9l6.5 6.2"/></svg>Custo empresa × cliente
+      </button>
+      <button data-pagina="obras">
+        <svg viewBox="0 0 24 24"><path d="M3 21h18M5 21V9l7-5 7 5v12M9 21v-6h6v6"/></svg>Obras
+      </button>
+      <button data-pagina="abertas">
+        <svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Contas a pagar e a receber
+      </button>
+    </nav>
+    <div class="fonte" id="fonte"></div>
+  </aside>
+  <div class="veu" id="veu" hidden></div>
+
+  <div class="principal">
+    <header class="topo">
+      <button class="botao-icone" id="btnMenu" aria-controls="lateral" aria-expanded="false" title="Mostrar o menu">
+        <svg viewBox="0 0 24 24"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+      <h1 id="titulo">Portfólio de obras</h1>
+      <p class="resumo-filtros" id="resumoFiltros"></p>
+      <div class="acoes">
+        <button class="botao-icone botao-olho" id="btnOlho" aria-pressed="false" title="Ocultar os valores" aria-label="Ocultar os valores"></button>
+        <button class="botao-icone botao-sino" id="btnAvisos" aria-controls="painelAvisos" aria-expanded="false" title="Avisos" aria-label="Avisos">
+          <svg viewBox="0 0 24 24"><path d="M6 16v-5a6 6 0 1 1 12 0v5l2 2H4l2-2zM10 21a2 2 0 0 0 4 0"/></svg><span class="contador" id="contadorAvisos" hidden></span>
+        </button>
+        <button class="botao-filtros" id="btnFiltros" aria-controls="painelFiltros" aria-expanded="false">
+          <svg viewBox="0 0 24 24"><path d="M4 6h16M7 12h10M10 18h4"/></svg><span class="rotulo">Filtros</span><span class="contador" id="contadorFiltros" hidden></span>
+        </button>
+        <button class="botao-atualizar" id="btnAtualizar" title="Baixar os dados novamente do Sistema de Gestão">
+          <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7M20 4v7h-7"/></svg><span class="rotulo">Atualizar</span>
+        </button>
+        <button class="botao-perfil" id="btnPerfil" aria-controls="painelPerfil" aria-expanded="false" title="Seu perfil" aria-label="Seu perfil">
+          <span class="avatar" id="avatarTopo"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+        </button>
+      </div>
+
+      <div class="painel-perfil" id="painelPerfil" role="dialog" aria-labelledby="perfilNome" hidden>
+        <div class="perfil-cab">
+          <span class="avatar grande" id="avatarPerfil"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span>
+          <div class="perfil-quem">
+            <strong id="perfilNome">Você</strong>
+            <small id="perfilConta"></small>
+            <small id="perfilPapel"></small>
+          </div>
+        </div>
+        <fieldset class="perfil-grupo">
+          <legend>Tema</legend>
+          <div class="opcoes-tema" id="opcoesTema" role="group" aria-label="Tema">
+            <button type="button" data-tema="claro" aria-pressed="false">Claro</button>
+            <button type="button" data-tema="escuro" aria-pressed="false">Escuro</button>
+            <button type="button" data-tema="auto" aria-pressed="false" title="Segue o tema do aparelho">Automático</button>
+          </div>
+        </fieldset>
+        <div class="perfil-edicao" id="perfilEdicao">
+          <form class="perfil-grupo" id="formApelido">
+            <label for="campoApelido">Apelido</label>
+            <div class="linha-apelido">
+              <input id="campoApelido" name="apelido" maxlength="40" autocomplete="nickname" required>
+              <button type="submit" class="botao-secundario">Salvar</button>
+            </div>
+          </form>
+          <div class="perfil-grupo">
+            <span class="perfil-rotulo">Foto</span>
+            <div class="linha-foto">
+              <button type="button" class="botao-secundario" id="btnFoto">Escolher foto</button>
+              <button type="button" class="link" id="btnTirarFoto" hidden>Remover foto</button>
+              <input type="file" id="arquivoFoto" accept="image/*" hidden>
+            </div>
+          </div>
+        </div>
+        <p class="perfil-nota" id="perfilNota" role="status" hidden></p>
+        <a class="sair" href="/sair" title="Sair do painel neste aparelho">
+          <svg viewBox="0 0 24 24"><path d="M15 4h4a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1h-4M10 17l5-5-5-5M15 12H3"/></svg>Sair
+        </a>
+      </div>
+
+      <div class="painel-avisos" id="painelAvisos" role="dialog" aria-label="Avisos" hidden></div>
+
+      <div class="painel-filtros" id="painelFiltros" role="dialog" aria-label="Filtros" hidden>
+        <fieldset class="grupo" id="filtroPeriodo">
+          <legend>Período</legend>
+          <div class="datas">
+            <label>De <input type="date" id="fDe"></label>
+            <label>Até <input type="date" id="fAte"></label>
+          </div>
+          <div class="atalhos">
+            <button data-atalho="mes">Mês</button>
+            <button data-atalho="ano">Ano</button>
+            <button data-atalho="12m">12 meses</button>
+            <button data-atalho="tudo">Tudo</button>
+          </div>
+        </fieldset>
+        <p class="nota-periodo" id="notaPeriodo" hidden>Esta página mostra valores acumulados, então o período não se aplica a ela.</p>
+        <fieldset class="grupo">
+          <legend>Status das obras</legend>
+          <div class="opcoes-status" id="fStatus"></div>
+          <p class="dica">A lista de obras abaixo mostra só as obras dos status marcados. Gastos sem obra (escritório) aparecem com qualquer status.</p>
+        </fieldset>
+        <label class="campo">Obra
+          <select id="fObra"><option value="">Todas as obras</option></select>
+        </label>
+        <button class="limpar-filtros" id="btnLimpar">Limpar filtros</button>
+      </div>
+    </header>
+    <div class="folha">
+      <div id="avisos"></div>
+      <main id="conteudo"><div class="carregando">Carregando dados…</div></main>
+    </div>
+  </div>
+  <dialog id="dlgProjeto" class="janela" aria-label="Portfólio de obras"></dialog>
+  <div id="avisoRapido" class="aviso-rapido" role="status" hidden></div>
+
+  <script src="vendor/echarts.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
