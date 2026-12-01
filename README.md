@@ -24,5 +24,3 @@ Este repositório não contém `.env`, credenciais, tokens, planilhas, cache, lo
 Para habilitar a integração externa, configure `API_BASE_URL`, `API_USUARIO` e `API_SENHA`. Sem essas variáveis e sem uma planilha de dados, o painel utiliza dados demonstrativos.
 
 Para implantação das funções serverless, configure `ACCESS_EQUIPE`, `ACCESS_AUD` e os bindings necessários descritos nos comentários dos arquivos em `functions/api/`.
-
-> Versão sanitizada para demonstração técnica. Integrações externas e implantação em produção precisam ser configuradas e validadas separadamente.
